@@ -149,8 +149,8 @@ class NominationEdit(LoginRequiredMixin, NominationMixin, UserPassesTestMixin, U
     form_class = NominationForm
 
     def test_func(self):
-        """Only allow the original nominator to edit."""
-        return self.request.user == self.get_object().nominator
+        """Only allow the original nominator to edit, and only while the nomination is editable."""
+        return self.get_object().editable(self.request.user)
 
     def get_success_url(self):
         """Return the next URL from POST data or the nomination detail page."""
@@ -179,8 +179,8 @@ class NominationAccept(LoginRequiredMixin, NominationMixin, UserPassesTestMixin,
     template_name_suffix = "_accept_form"
 
     def test_func(self):
-        """Only allow the nominee to accept."""
-        return self.request.user == self.get_object().nominee.user
+        """Only allow the nominee to accept, and only while the nomination is editable."""
+        return self.get_object().editable(self.request.user)
 
     def get_success_url(self):
         """Return the next URL from POST data or the nomination detail page."""
